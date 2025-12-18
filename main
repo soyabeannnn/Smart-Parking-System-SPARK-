@@ -411,4 +411,5 @@ void loop() {
   if (digitalRead(IR_EXIT) == HIGH) {
     flagExit = 0;
   }
+
 }
