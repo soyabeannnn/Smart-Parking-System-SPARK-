@@ -61,7 +61,7 @@ The Smart Parking System is built using a modular **Four-Layer IoT Model**. This
 ## System Architecture Diagram
 The following diagram illustrates the interactions between the physical components, the network stack, and the application interface across the four defined layers.
 
-![The diagram for the system architecture](System_architecture_diagram.png)
+![The diagram for the system architecture](System_architecture_diagram.PNG)
 
 ### Perception Layer
 In this layer, the system serves as the bridge between the physical parking environment and the digital controller. An ESP32 Dev Module was selected for its dual-core processing capabilities and integrated Wi-Fi stack, eliminating the need for external network shields.The IR Beam Sensors located at entry and exit points, act as digital inputs to detect vehicle presence. An MFRC522 module communicates via the SPI protocol (MISO, MOSI, SCK, SS) to read unique card UIDs for access validation. For actuation, a servo motor is driven by a PWM( Pulse Width Modulation) signal on Pin 25 to rotate the barrier arm between 0° (Open) and 90° (Closed). On the other hand, a 16x2 LCD utilizes the I2C bus (SDA, SCL) to provide feedback by displaying real-time slot availability.
