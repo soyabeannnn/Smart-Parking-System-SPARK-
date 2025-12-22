@@ -21,7 +21,7 @@ Demo video [link](https://www.youtube.com/watch?v=LRGjRxuy07s)
 - Robust data security and system reliability
 
 ## System Functionality and Benefits
-- **Real-Time Occupancy Tracking**: Utilizes dual IR sensors (positioned at entry and exit) to dynamically count vehicles and instantly update the LCD display with current parking availability.
+- **Real-Time Occupancy Tracking:** Utilizes dual IR sensors (positioned at entry and exit) to dynamically count vehicles and instantly update the LCD display with current parking availability.
 - **Automated Access Control:** Authenticates vehicles via RFID scan, which triggers the servo motor gate to open immediately upon successful verification.
 - **Secure Web Dashboard:** Hosts a real-time HTML monitoring dashboard directly on the ESP32, protected by username/password authentication to prevent unauthorized access.
 - **HTTP Communication:** Operates using the HTTP protocol to ensure reliable data transmission between the hardware components and the user interface.
@@ -94,21 +94,21 @@ The data flow within the system follows a cyclical Request-Response pattern:
 - **Protected Endpoints:** API restrictions ensure unauthorized users on the same Wi-Fi cannot query the system or toggle the gate
 
 ## Physical Security
-- ** RFID Access Control: **Validates scanned UIDs against a firmware-stored Whitelist
-- ** Logic Flow: ** Unauthorized cards trigger an “Access Denied” state and prevent the Servo Motor from activating.
+- **RFID Access Control:** Validates scanned UIDs against a firmware-stored Whitelist
+- **Logic Flow:** Unauthorized cards trigger an “Access Denied” state and prevent the Servo Motor from activating.
 
 ---
 
 # Testing evidence and results
 
-Hardware: ESP32 Dev Module, MFRC522 RFID Reader, IR Sensors, Servo Motor, LCD Display (I2C).
-Software: Arduino IDE (C++), Web Dashboard (HTML/CSS/JS with AJAX polling).
-Network: Local Wi-Fi Network (HTTP over TCP/IP).
+**Hardware:** ESP32 Dev Module, MFRC522 RFID Reader, IR Sensors, Servo Motor, LCD Display (I2C).
+**Software:** Arduino IDE (C++), Web Dashboard (HTML/CSS/JS with AJAX polling).
+**Network:** Local Wi-Fi Network (HTTP over TCP/IP).
 
 ![Testing evidence table](Testing_evidence_table.png)
 
 The SPARK Smart Parking System successfully passed all functional tests during the prototype demonstration.
 
-1. **Latency: **The communication between the ESP32 and the Web Dashboard showed negligible latency, with status updates appearing near-instantly (verified via AJAX polling intervals).
+1. **Latency:** The communication between the ESP32 and the Web Dashboard showed negligible latency, with status updates appearing near-instantly (verified via AJAX polling intervals).
 2. **Security:** The system correctly rejected unauthorized RFID UIDs, validating the whitelist logic implemented in the C++ firmware.
-3. **Reliability: **The servo motor barrier operated consistently in coordination with the authentication logic.
+3. **Reliability:** The servo motor barrier operated consistently in coordination with the authentication logic.
