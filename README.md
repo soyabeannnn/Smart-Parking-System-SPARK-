@@ -56,7 +56,7 @@ Demo video [link](https://www.youtube.com/watch?v=LRGjRxuy07s)
 ![The circuit of the hardware](Hardware_Circuit.png)
 
 ## System Architecture
-The Smart Parking System is built using a modular Four-Layer IoT Model. This approach decouples physical hardware interactions from high-level application logic to ensure scalability, maintainability, and security. The system operates on a Client-Server architecture where the ESP32 microcontroller functions as the web server and the central processing unit, while the user’s device acts as the client.
+The Smart Parking System is built using a modular **Four-Layer IoT Model**. This approach decouples physical hardware interactions from high-level application logic to ensure scalability, maintainability, and security. The system operates on a **Client-Server architecture **where the ESP32 microcontroller functions as the web server and the central processing unit, while the user’s device acts as the client.
 
 ## System Architecture Diagram
 The following diagram illustrates the interactions between the physical components, the network stack, and the application interface across the four defined layers.
@@ -64,25 +64,26 @@ The following diagram illustrates the interactions between the physical componen
 ![The diagram for the system architecture](System_Architecture.png)
 
 ### Perception Layer
-In this layer, the system serves as the bridge between the physical parking environment and the digital controller. An ESP32 Dev Module was selected for its dual-core processing capabilities and integrated Wi-Fi stack, eliminating the need for external network shields.The IR Beam Sensors located at entry and exit points, act as binary interrupts to detect vehicle presence. An MFRC522 module communicates via the SPI protocol (MISO, MOSI, SCK, SS) to read unique card UIDs for access validation. For actuation, a servo motor is driven by a PWM( Pulse Width Modulation) signal on Pin 25 to rotate the barrier arm between 0° (Open) and 90° (Closed). On the other hand, A LCD utilizes the I2C bus (SDA, SDL) as feedback to display real- time slot availability.
+In this layer, the system serves as the bridge between the physical parking environment and the digital controller. An ESP32 Dev Module was selected for its dual-core processing capabilities and integrated Wi-Fi stack, eliminating the need for external network shields.The IR Beam Sensors located at entry and exit points, act as digital inputs to detect vehicle presence. An MFRC522 module communicates via the SPI protocol (MISO, MOSI, SCK, SS) to read unique card UIDs for access validation. For actuation, a servo motor is driven by a PWM( Pulse Width Modulation) signal on Pin 25 to rotate the barrier arm between 0° (Open) and 90° (Closed). On the other hand, a 16x2 LCD utilizes the I2C bus (SDA, SCL) to provide feedback by displaying real-time slot availability.
 
 ### Network Layer
-This layer facilitates data transmission between the embedded controller and the end-user. The ESP32 operates in Station Mode(STA), connecting to a local Wi-Fi infrastructure using 2.4GHz band. The system relies on TCP/IP for reliable packet delivery and utilizes HTTP(Hypertext Transfer Protocol) to host a lightweight web server. Data is exchanged using JSON (JavaScript Object Notation). This format allows structured data such as gate status and occupancy counts to be transmitted between the microcontroller and the web client  to minimize network overhead.
+This layer facilitates data transmission between the embedded controller and the end-user. The ESP32 operates in Station Mode(STA), connecting to a local Wi-Fi infrastructure using 2.4GHz band.(Espressif Systems, 2024). The system relies on TCP/IP for reliable packet delivery and utilizes HTTP(Hypertext Transfer Protocol) to host a lightweight web server. Data is exchanged using JSON (JavaScript Object Notation). This format allows structured data such as gate status and occupancy counts to be transmitted between the microcontroller and the web client efficiently.
 
 ### Application Layer
-The Application Layer serves as the system’s logic core, encompassing embedded firmware and a client-side interface. On the backend, C++ program manages the parking state machine, enforcing rules such as preventing entry when the slots full and auto-closing the gate using non-blocking times. Critical data, specifically the occupied slot count, is persisted in EEPROM memory to ensure data integrity during power failures. On the frontend, the user interacts with a responsive HTML/JavaScript dashboard. This interface implements AJAX Short-Polling, automatically fetching data from the server every 1,000 milliseconds. This design ensures the dashboard reflects live status changes dynamically without requiring the user to manually reload the page.
+The Application Layer serves as the system’s logic core, encompassing both the embedded firmware and a client-side interface. On the backend, the C++ firmware manages the parking state machine to enforce rules such as preventing entry when the slots are full and auto-closing the gate using non-blocking timers. Critical data, specifically the occupied slot count, is persisted in EEPROM memory to ensure data integrity during power failures. On the frontend, the user interacts with a responsive HTML/JavaScript dashboard. This interface implements AJAX Short-Polling, automatically fetching data from the server every 1,000 milliseconds. This design ensures the dashboard reflects live status changes dynamically without requiring the user to manually reload the page.
 
 ### Security Layer
-Given the vulnerability of standard HTTP connections, a security layer was implemented to prevent unauthorized monitoring or control. The system employs HTTP Basic Authentication, which intercepts all incoming requests to the web server. Whether a user attempts to view the main dashboard or access the raw data API, the server verifies the provided credentials against admin data stored in the firmware.
+Given the vulnerability of standard HTTP connections, a security layer was implemented to prevent unauthorized monitoring or control. The system employs HTTP Basic Authentication, which intercepts all incoming requests to the web server. Whether a user attempts to view the main dashboard or access the raw data API, the server verifies the provided credentials against admin data stored in the firmware before granting access.
 
 ## Data Flow Architecture
 The data flow within the system follows a cyclical Request-Response pattern:
-1. A vehicle passes the IR Sensor or scans an RFID tag. The Perception Layer triggers an interrupt in the ESP32.
-2. The ESP32 validates the signal by checking if the RFID UID matches . If valid, it updates the occupancy counts in memory.
-3. The application logic triggers the servo to open and updates gateStatus to “Open”.
-4. The Security Layer validates the request headers.
-5. The ESP32 constructs a JSON payload containing the new sensor states and sends it back via the Network Layer.
-6. The dashboard parses the JSON and dynamically updates the elements such as changing the text from “Available: 4” to “Available: 3”), completing the feedback loop.
+1. A vehicle passes the IR Sensor or scans an RFID tag. The Perception Layer detects the input signal in the ESP32.
+2. The ESP32 validates the signal by checking if the RFID UID matches the authorized list. If valid, it updates the occupancy counts in memory (EEPROM).
+3. The application logic triggers the servo to open and updates the gateStatus variable to “Open”.
+4. Simultaneously, the user’s web browser (Application Layer) sends an asynchronous HTTP GET request to the /data endpoint.
+5. The Security Layer intercepts this request and validates the authorization headers against the stored credentials.
+6. The ESP32 constructs a JSON payload containing the new sensor states and sends it back via the Network Layer.
+7. The dashboard parses the JSON and dynamically updates the elements such as changing the text from “Available: 4” to “Available: 3”, completing the feedback loop.
 
 ---
 
