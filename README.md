@@ -102,9 +102,7 @@ Hardware: ESP32 Dev Module, MFRC522 RFID Reader, IR Sensors, Servo Motor, LCD Di
 Software: Arduino IDE (C++), Web Dashboard (HTML/CSS/JS with AJAX polling).
 Network: Local Wi-Fi Network (HTTP over TCP/IP).
 
-| Test Case Category        | Test Case Description     | Action / Input                                                        | Expected Behavior                                                                                                                                 | Observed Result (Video Evidence)                                                                          | Status |
-| ------------------------- | ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------ |
-| Access Control (Security) | Verify Authorized Entry   | User scans a registered RFID card at the entry reader.                | 1\. Servo motor activates (Gate opens).
+| **Access Control (Security)** | Verify Authorized Entry | User scans a registered RFID card at the entry reader. | 1\. Servo motor activates (Gate opens).
 
 <br>
 
@@ -112,12 +110,8 @@ Network: Local Wi-Fi Network (HTTP over TCP/IP).
 
 <br>
 
-3\. Dashboard updates occupancy count. | Pass
-
-<br>
-
-The servo arm lifted immediately upon scanning. The LCD displayed confirmation.               | ✅ PASS |
-| Access Control (Security) | Verify Unauthorized Entry | User scans an unregistered/invalid RFID card.                         | 1\. Servo motor remains idle (Gate stays closed).
+3\. Dashboard updates occupancy count. | The servo arm lifted immediately upon scanning. The LCD displayed confirmation message. | **PASS** <sup>88</sup> |
+| **Access Control (Security) Data Integrity** | Verify Unauthorized Entry | User scans an unregistered/invalid RFID card. | 1\. Servo motor remains idle (Gate stays closed).
 
 <br>
 
@@ -125,22 +119,11 @@ The servo arm lifted immediately upon scanning. The LCD displayed confirmation. 
 
 <br>
 
-3\. Dashboard status remains unchanged.         | Pass
-
-Gate remained closed. LCD explicitly showed the "Access Denied" message.                            | ✅ PASS |
-| Data Integrity            | Occupancy Counting Logic  | A vehicle enters the parking slot after successful authentication.    | The system increments the "Occupied" count and decrements the "Available" count.                                                                  | Pass
-
-Dashboard counter changed from "Occupied 3" to "Occupied 4". "Available" count dropped from 1 to 0. | ✅ PASS |
-| User Interface (UI)       | Real-Time Dashboard Sync  | Trigger a valid entry event while the dashboard is open in a browser. | The dashboard UI updates colors and text without a manual page refresh (via AJAX).                                                                | Pass
-
-The specific slot indicator turned from Green (Free) to Red (Occupied) instantly upon entry.        | ✅ PASS |
-| Hardware Output           | Physical Feedback (LCD)   | Interact with the system using RFID cards.                            | LCD provides readable, immediate text feedback for both valid and invalid attempts.                                                               | Pass
-
-The LCD text was clear and updated in sync with the card scans.                                     | ✅ PASS |
-| System Logic              | Full Capacity Handling    | Dashboard indicates "Occupied 4 out of 4" (Full Capacity).            | System correctly identifies zero availability.                                                                                                    | Pass
-
-The dashboard correctly displayed "Available: 0" once the 4th car entered.                          | ✅ PASS |
-
+3\. Dashboard status remains unchanged. | Gate remained closed. LCD explicitly showed the "Access Denied" message. | **PASS** <sup>89</sup> |
+| **Occupancy Counting Logic** | A vehicle enters the parking slot after successful authentication. | The system increments the "Occupied" count and decrements the "Available" count. | Dashboard counter changed from "Occupied 3" to "Occupied 4". "Available" count dropped from 1 to 0. | **PASS** <sup>90</sup> |  |
+| **User Interface (UI)** | Real-Time Dashboard Sync | Trigger a valid entry event while the dashboard is open in a browser. | The dashboard UI updates colors and text without a manual page refresh (via AJAX). | The specific slot indicator turned from Green (Free) to Red (Occupied) instantly upon entry. | **PASS** <sup>91</sup> |
+| **Hardware Output** | Physical Feedback (LCD) | Interact with the system using RFID cards. | LCD provides readable, immediate text feedback for both valid and invalid attempts. | The LCD text was clear and updated in sync with the card scans. | **PASS** <sup>92</sup> |
+| **System Logic** | Full Capacity Handling | System indicates "Occupied 4 out of 4" (Full Capacity). | The dashboard correctly identifies zero availability. | The dashboard correctly displayed "Available: 0" once the 4th car entered. | **PASS** <sup>93</sup> |
 The SPARK Smart Parking System successfully passed all functional tests during the prototype demonstration.
 
 1. **Latency: **The communication between the ESP32 and the Web Dashboard showed negligible latency, with status updates appearing near-instantly (verified via AJAX polling intervals).
