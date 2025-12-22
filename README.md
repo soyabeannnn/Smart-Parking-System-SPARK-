@@ -51,7 +51,7 @@
 | 7  | Jumpwires                     | 24       | Connects all the components together                                                         |
 
 ## Spark Circuit
-![The circuit of the hardware](Circuit.png)
+![The circuit of the hardware](Hardware_Circuit.png)
 
 ## System Architecture
 The Smart Parking System is built using a modular Four-Layer IoT Model. This approach decouples physical hardware interactions from high-level application logic to ensure scalability, maintainability, and security. The system operates on a Client-Server architecture where the ESP32 microcontroller functions as the web server and the central processing unit, while the user’s device acts as the client.
